@@ -1,0 +1,284 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Cairo", "Readex Pro", system-ui, -apple-system, sans-serif;
+  --font-display: "Cairo", "Readex Pro", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: "Cairo", "Readex Pro", system-ui, sans-serif;
+    direction: rtl;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    background-color: #FFF9EB;
+    color: #173654;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Glossy 3D Storybook Game Buttons matching Mu'allimi screens */
+.btn-muallimi-orange {
+  background: linear-gradient(180deg, #FFC23C 0%, #F79A19 52%, #E17900 100%);
+  border: 2.5px solid #FFE29A;
+  box-shadow:
+    0 6px 0 #B55B00,
+    0 12px 24px rgba(181, 91, 0, 0.28),
+    inset 0 2px 1px rgba(255, 255, 255, 0.55);
+  color: #FFFFFF;
+  text-shadow: 0 2px 3px rgba(145, 68, 0, 0.45);
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 140ms ease;
+}
+
+.btn-muallimi-orange:hover:not(:disabled) {
+  filter: brightness(1.04);
+  transform: translateY(-2px);
+  box-shadow:
+    0 8px 0 #B55B00,
+    0 16px 28px rgba(181, 91, 0, 0.32),
+    inset 0 2px 2px rgba(255, 255, 255, 0.65);
+}
+
+.btn-muallimi-orange:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow:
+    0 2px 0 #B55B00,
+    0 5px 10px rgba(181, 91, 0, 0.25),
+    inset 0 2px 1px rgba(255, 255, 255, 0.4);
+}
+
+.btn-muallimi-teal {
+  background: linear-gradient(180deg, #27BEB0 0%, #129B8E 52%, #0B7B72 100%);
+  border: 2.5px solid #79E2D7;
+  box-shadow:
+    0 6px 0 #075B54,
+    0 12px 24px rgba(7, 91, 84, 0.26),
+    inset 0 2px 1px rgba(255, 255, 255, 0.45);
+  color: #FFFFFF;
+  text-shadow: 0 2px 3px rgba(6, 70, 64, 0.45);
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 140ms ease;
+}
+
+.btn-muallimi-teal:hover:not(:disabled) {
+  filter: brightness(1.05);
+  transform: translateY(-2px);
+  box-shadow:
+    0 8px 0 #075B54,
+    0 16px 28px rgba(7, 91, 84, 0.3),
+    inset 0 2px 2px rgba(255, 255, 255, 0.55);
+}
+
+.btn-muallimi-teal:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow:
+    0 2px 0 #075B54,
+    0 5px 10px rgba(7, 91, 84, 0.22),
+    inset 0 2px 1px rgba(255, 255, 255, 0.35);
+}
+
+.btn-muallimi-wood {
+  background: linear-gradient(180deg, #E2A965 0%, #C47F3B 58%, #A26023 100%);
+  border: 2.5px solid #F7D4A1;
+  box-shadow:
+    0 5px 0 #6F3D11,
+    0 10px 18px rgba(96, 51, 13, 0.28),
+    inset 0 2px 1px rgba(255, 245, 224, 0.5);
+  color: #FFFDF7;
+  text-shadow: 0 2px 2px rgba(80, 42, 8, 0.55);
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-muallimi-wood:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.btn-muallimi-wood:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #6F3D11;
+}
+
+.parchment-card {
+  background: #FFFDF7;
+  border: 2px solid #F0DFC1;
+  box-shadow:
+    0 20px 44px rgba(133, 94, 42, 0.12),
+    0 4px 12px rgba(133, 94, 42, 0.06);
+}
+
+.wood-panel {
+  background: linear-gradient(180deg, #D59450 0%, #B46F2F 100%);
+  border: 3px solid #7C4718;
+  box-shadow:
+    0 8px 0 #6B3C12,
+    0 14px 28px rgba(71, 39, 10, 0.32),
+    inset 0 2px 0 rgba(255, 232, 194, 0.45);
+}
+
+.game-title-outline {
+  text-shadow:
+    0 3px 0 #173654,
+    0 -1px 0 #173654,
+    2px 0 0 #173654,
+    -2px 0 0 #173654,
+    0 6px 14px rgba(23, 54, 84, 0.25);
+}
+
+.game-cream-outline {
+  text-shadow:
+    0 3px 0 #FFFDF7,
+    0 -2px 0 #FFFDF7,
+    2px 0 0 #FFFDF7,
+    -2px 0 0 #FFFDF7,
+    0 6px 16px rgba(23, 54, 84, 0.16);
+}
+
+.btn-muallimi-green {
+  background: linear-gradient(180deg, #5CE052 0%, #2EB82E 55%, #1E8E22 100%);
+  border: 2.5px solid #B7F7AF;
+  box-shadow:
+    0 6px 0 #126116,
+    0 12px 22px rgba(18, 97, 22, 0.34),
+    inset 0 2px 1px rgba(255, 255, 255, 0.55);
+  color: #FFFFFF;
+  text-shadow: 0 2px 3px rgba(10, 66, 14, 0.5);
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 140ms ease;
+}
+
+.btn-muallimi-green:hover:not(:disabled) {
+  filter: brightness(1.06);
+  transform: translateY(-2px);
+}
+
+.btn-muallimi-green:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #126116;
+}
+
+@keyframes gentleFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes islandFloatSlow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-13px) rotate(0.6deg); }
+}
+
+@keyframes islandFloatAlt {
+  0%, 100% { transform: translateY(-5px) rotate(-0.5deg); }
+  50% { transform: translateY(8px) rotate(0.6deg); }
+}
+
+@keyframes balloonBob {
+  0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
+  50% { transform: translateY(-12px) rotate(1.5deg); }
+}
+
+@keyframes softPulseRing {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.07); opacity: 1; }
+}
+
+@keyframes starTwinkle {
+  0%, 100% { opacity: 0.35; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+@keyframes hammerStrike {
+  0% { transform: rotate(0deg) translateY(0); }
+  35% { transform: rotate(-42deg) translateY(-18px); }
+  62% { transform: rotate(24deg) translateY(14px); }
+  100% { transform: rotate(0deg) translateY(0); }
+}
+
+@keyframes rocketBoost {
+  0% { transform: translateY(0) scale(1); opacity: 1; }
+  50% { transform: translateY(-48px) scale(1.12); opacity: 1; }
+  100% { transform: translateY(-120px) scale(0.92); opacity: 0; }
+}
+
+@keyframes cloudDrift {
+  0%, 100% { transform: translateX(0px); }
+  50% { transform: translateX(26px); }
+}
+
+.animate-gentle-float {
+  animation: gentleFloat 3.6s ease-in-out infinite;
+}
+
+.animate-island-float {
+  animation: islandFloatSlow 4.8s ease-in-out infinite;
+}
+
+.animate-island-float-alt {
+  animation: islandFloatAlt 5.4s ease-in-out infinite;
+}
+
+.animate-balloon-bob {
+  animation: balloonBob 3.2s ease-in-out infinite;
+}
+
+.animate-soft-ring {
+  animation: softPulseRing 2.2s ease-in-out infinite;
+}
+
+.animate-star-twinkle {
+  animation: starTwinkle 2.8s ease-in-out infinite;
+}
+
+.animate-hammer-strike {
+  animation: hammerStrike 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-rocket-boost {
+  animation: rocketBoost 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-cloud-drift {
+  animation: cloudDrift 12s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-gentle-float,
+  .animate-island-float,
+  .animate-island-float-alt,
+  .animate-balloon-bob,
+  .animate-soft-ring,
+  .animate-star-twinkle,
+  .animate-hammer-strike,
+  .animate-rocket-boost,
+  .animate-cloud-drift {
+    animation: none !important;
+  }
+}
+
+@media print {
+  body {
+    background: #FFFFFF !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-certificate-sheet {
+    box-shadow: none !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+    page-break-inside: avoid;
+  }
+}

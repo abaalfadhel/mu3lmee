@@ -1,0 +1,126 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() && (
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) ||
+        (request.auth.token.email == "abaalfadheln@gmail.com" && request.auth.token.email_verified == true)
+      );
+    }
+
+    function isDocOwner() {
+      return isAuthenticated() && request.auth.uid == resource.data.parentId;
+    }
+
+    function isCreatingOwnDoc() {
+      return isAuthenticated() && request.auth.uid == request.resource.data.parentId;
+    }
+
+    function uidNotModified() {
+      return !('parentId' in request.resource.data) || request.resource.data.parentId == resource.data.parentId;
+    }
+
+    function isValidChildProfile(data) {
+      return data.keys().hasAll([
+          'parentId', 'nickname', 'avatarId', 'companionId',
+          'xp', 'stars', 'level', 'streakDays', 'totalLearningSeconds',
+          'badges', 'completedLessons', 'createdAt', 'updatedAt'
+        ]) &&
+        data.parentId is string && data.parentId.size() <= 128 &&
+        data.nickname is string && data.nickname.size() >= 1 && data.nickname.size() <= 40 &&
+        data.avatarId is string && data.avatarId.size() <= 32 &&
+        data.companionId is string && data.companionId.size() <= 32 &&
+        data.xp is number && data.xp >= 0 &&
+        data.stars is number && data.stars >= 0 &&
+        data.level is number && data.level >= 1 &&
+        data.streakDays is number && data.streakDays >= 0 &&
+        data.totalLearningSeconds is number && data.totalLearningSeconds >= 0 &&
+        data.badges is list && data.badges.size() <= 50 &&
+        data.completedLessons is list && data.completedLessons.size() <= 250 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidLessonProgress(data, childId) {
+      return data.keys().hasAll([
+          'parentId', 'childId', 'subjectId', 'lessonId',
+          'completedStages', 'bestScore', 'starsEarned', 'attemptsCount',
+          'timeSpentSeconds', 'masteryLevel', 'masteredSkills', 'mistakeTags',
+          'createdAt', 'updatedAt'
+        ]) &&
+        data.parentId is string && data.parentId.size() <= 128 &&
+        data.childId == childId &&
+        data.subjectId is string && data.subjectId.size() <= 64 &&
+        data.lessonId is string && data.lessonId.size() <= 128 &&
+        data.completedStages is list && data.completedStages.size() <= 7 &&
+        data.bestScore is number && data.bestScore >= 0 && data.bestScore <= 100 &&
+        data.starsEarned is number && data.starsEarned >= 0 && data.starsEarned <= 3 &&
+        data.attemptsCount is number && data.attemptsCount >= 1 &&
+        data.timeSpentSeconds is number && data.timeSpentSeconds >= 0 &&
+        data.masteryLevel is number && data.masteryLevel >= 0 && data.masteryLevel <= 3 &&
+        data.masteredSkills is list && data.masteredSkills.size() <= 20 &&
+        data.mistakeTags is list && data.mistakeTags.size() <= 20 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    // Boot connection check document (never readable/writable, returns permission-denied cleanly when online)
+    match /test/connection {
+      allow read, write: if false;
+    }
+
+    // Admins registry
+    match /admins/{adminUid} {
+      allow read: if isAuthenticated() && (request.auth.uid == adminUid || isAdmin());
+      allow write: if isAdmin();
+    }
+
+    // Parent-owned child profiles
+    match /children/{childId} {
+      allow read: if isDocOwner() || isAdmin();
+      allow create: if isCreatingOwnDoc() && isValidChildProfile(request.resource.data);
+      allow update: if isDocOwner() && uidNotModified() &&
+        request.resource.data.createdAt == resource.data.createdAt &&
+        isValidChildProfile(request.resource.data);
+      allow delete: if isDocOwner() || isAdmin();
+
+      // Master-gated child lesson progress subcollection
+      match /progress/{lessonId} {
+        allow read: if (isAuthenticated() &&
+          get(/databases/$(database)/documents/children/$(childId)).data.parentId == request.auth.uid) || isAdmin();
+        allow create: if isCreatingOwnDoc() &&
+          get(/databases/$(database)/documents/children/$(childId)).data.parentId == request.auth.uid &&
+          isValidLessonProgress(request.resource.data, childId);
+        allow update: if isDocOwner() && uidNotModified() &&
+          get(/databases/$(database)/documents/children/$(childId)).data.parentId == request.auth.uid &&
+          request.resource.data.createdAt == resource.data.createdAt &&
+          isValidLessonProgress(request.resource.data, childId);
+        allow delete: if (isDocOwner() &&
+          get(/databases/$(database)/documents/children/$(childId)).data.parentId == request.auth.uid) || isAdmin();
+      }
+    }
+
+    // Dynamic Admin Curriculum Collections (readable for published items, writable only by Admin)
+    match /curriculumSubjects/{subjectId} {
+      allow read: if (resource != null && resource.data.isPublished == true) || isAdmin();
+      allow create, update: if isAdmin() &&
+        request.resource.data.title is string && request.resource.data.title.size() <= 100 &&
+        request.resource.data.isPublished is bool;
+      allow delete: if isAdmin();
+    }
+
+    match /curriculumLessons/{lessonId} {
+      allow read: if (resource != null && resource.data.isPublished == true) || isAdmin();
+      allow create, update: if isAdmin() &&
+        request.resource.data.title is string && request.resource.data.title.size() <= 160 &&
+        request.resource.data.isPublished is bool;
+      allow delete: if isAdmin();
+    }
+  }
+}

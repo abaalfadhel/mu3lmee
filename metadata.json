@@ -1,0 +1,6 @@
+{
+  "name": "MADRASATI — مدرستي",
+  "description": "منصة مدرستي التعليمية التفاعلية ثلاثية الأبعاد لمناهج الصف الأول الابتدائي العراقي مع كتاب رقمي تفاعلي، شرح صوتي، محرك ألعاب تعليمية، ومختبر علمي.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

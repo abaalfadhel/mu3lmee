@@ -1,0 +1,86 @@
+{
+  "entities": {
+    "ChildProfile": {
+      "title": "ChildProfile",
+      "description": "Parent-owned first-grade student profile storing nickname, avatar, XP, stars, level, and completed lessons.",
+      "type": "object",
+      "properties": {
+        "parentId": { "type": "string" },
+        "nickname": { "type": "string" },
+        "avatarId": { "type": "string" },
+        "companionId": { "type": "string" },
+        "xp": { "type": "number" },
+        "stars": { "type": "number" },
+        "level": { "type": "number" },
+        "streakDays": { "type": "number" },
+        "totalLearningSeconds": { "type": "number" },
+        "badges": { "type": "array", "items": { "type": "string" } },
+        "completedLessons": { "type": "array", "items": { "type": "string" } },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "parentId",
+        "nickname",
+        "avatarId",
+        "companionId",
+        "xp",
+        "stars",
+        "level",
+        "streakDays",
+        "totalLearningSeconds",
+        "badges",
+        "completedLessons",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LessonProgress": {
+      "title": "LessonProgress",
+      "description": "Master-gated per-lesson mastery, stars, completed stages, and skill analytics for a child.",
+      "type": "object",
+      "properties": {
+        "parentId": { "type": "string" },
+        "childId": { "type": "string" },
+        "subjectId": { "type": "string" },
+        "lessonId": { "type": "string" },
+        "completedStages": { "type": "array", "items": { "type": "number" } },
+        "bestScore": { "type": "number" },
+        "starsEarned": { "type": "number" },
+        "attemptsCount": { "type": "number" },
+        "timeSpentSeconds": { "type": "number" },
+        "masteryLevel": { "type": "number" },
+        "masteredSkills": { "type": "array", "items": { "type": "string" } },
+        "mistakeTags": { "type": "array", "items": { "type": "string" } },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "parentId",
+        "childId",
+        "subjectId",
+        "lessonId",
+        "completedStages",
+        "bestScore",
+        "starsEarned",
+        "attemptsCount",
+        "timeSpentSeconds",
+        "masteryLevel",
+        "masteredSkills",
+        "mistakeTags",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/children/{childId}": {
+      "schema": { "$ref": "#/entities/ChildProfile" },
+      "description": "Parent-isolated child profiles."
+    },
+    "/children/{childId}/progress/{lessonId}": {
+      "schema": { "$ref": "#/entities/LessonProgress" },
+      "description": "Per-lesson mastery records for a child."
+    }
+  }
+}

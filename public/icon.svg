@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="sky" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0284c7" />
+      <stop offset="100%" stop-color="#1e3a8a" />
+    </linearGradient>
+    <linearGradient id="book" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fde047" />
+      <stop offset="100%" stop-color="#f59e0b" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#sky)" />
+  <circle cx="256" cy="180" r="88" fill="#38bdf8" opacity="0.28" />
+  <path d="M112 340 C168 308, 224 320, 256 348 C288 320, 344 308, 400 340 L400 412 C344 384, 288 394, 256 420 C224 394, 168 384, 112 412 Z" fill="url(#book)" />
+  <path d="M124 326 C176 296, 226 308, 256 334 C286 308, 336 296, 388 326 L388 388 C336 362, 286 372, 256 396 C226 372, 176 362, 124 388 Z" fill="#ffffff" />
+  <polygon points="256,96 278,144 330,150 291,186 302,238 256,212 210,238 221,186 182,150 234,144" fill="#facc15" stroke="#fff" stroke-width="10" stroke-linejoin="round" />
+</svg>
