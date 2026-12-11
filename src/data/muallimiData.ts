@@ -1,3 +1,6 @@
+const publicAsset = (path: string) =>
+  `${import.meta.env.BASE_URL}${path.replace(/^\\/+/, '')}`;
+
 export type MuallimiScreenId =
   | 'welcome'
   | 'student-login'
@@ -37,17 +40,17 @@ export interface ScreenCatalogItem {
  * Full-screen vertical sky-to-space archipelago backdrop & 8 transparent floating island sprites
  */
 export const ARCHIPELAGO_BACKDROP =
-  '/assets/aistudio/1796778654344_cc1fc3e3.jpg';
+  publicAsset('/assets/aistudio/1796778654344_cc1fc3e3.jpg');
 
 export const ISLAND_SPRITES = {
-  start: '/assets/islands/start-island.png',
-  lettersTree: '/assets/islands/letters-tree.png',
-  numbersObservatory: '/assets/islands/numbers-observatory.png',
-  mosqueGarden: '/assets/islands/mosque-garden.png',
-  discoveryForest: '/assets/islands/discovery-forest.png',
-  roboticsPark: '/assets/islands/robotics-park.png',
-  ethicsVillage: '/assets/islands/ethics-village.png',
-  annualExam: '/assets/islands/annual-exam.png',
+  start: publicAsset('/assets/islands/start-island.png'),
+  lettersTree: publicAsset('/assets/islands/letters-tree.png'),
+  numbersObservatory: publicAsset('/assets/islands/numbers-observatory.png'),
+  mosqueGarden: publicAsset('/assets/islands/mosque-garden.png'),
+  discoveryForest: publicAsset('/assets/islands/discovery-forest.png'),
+  roboticsPark: publicAsset('/assets/islands/robotics-park.png'),
+  ethicsVillage: publicAsset('/assets/islands/ethics-village.png'),
+  annualExam: publicAsset('/assets/islands/annual-exam.png'),
 } as const;
 
 /**
@@ -55,31 +58,31 @@ export const ISLAND_SPRITES = {
  */
 export const MUALLIMI_ASSETS: Record<MuallimiScreenId, string> = {
   welcome: ARCHIPELAGO_BACKDROP,
-  'parent-otp': '/assets/aistudio/1796687501864_49ee4b6e.jpg',
-  'parent-dashboard': '/assets/aistudio/1796687506925_e42ea016.jpg',
-  'child-request': '/assets/aistudio/1796687512867_e99a92e5.jpg',
-  'student-login': '/assets/aistudio/1796687518567_bfe6868d.jpg',
+  'parent-otp': publicAsset('/assets/aistudio/1796687501864_49ee4b6e.jpg',
+  'parent-dashboard': publicAsset('/assets/aistudio/1796687506925_e42ea016.jpg',
+  'child-request': publicAsset('/assets/aistudio/1796687512867_e99a92e5.jpg',
+  'student-login': publicAsset('/assets/aistudio/1796687518567_bfe6868d.jpg',
   'world-map': ARCHIPELAGO_BACKDROP,
-  'qiraati-map': '/assets/aistudio/1796874778922_c2deb42f.jpg',
-  'syllable-train': '/assets/aistudio/1796939467067_ce513c09.jpg',
-  'taa-marbuta': '/assets/aistudio/1796939476066_d4a94604.jpg',
-  'tanween-rockets': '/assets/aistudio/1796939481922_92e35259.jpg',
-  'letter-baskets': '/assets/aistudio/1796939487578_450aace8.jpg',
-  'shadda-hammer': '/assets/aistudio/1796939495144_bfc9761d.jpg',
-  'sun-moon-gate': '/assets/aistudio/1796939501953_0c1c7da7.jpg',
-  'unit1-balloons-colors': '/assets/aistudio/1796940235046_bec2d079.jpg',
-  'level-path': '/assets/aistudio/1796687529393_547abf3c.jpg',
-  'letter-balloons': '/assets/aistudio/1796687534573_a1e310d7.jpg',
-  'annual-exam': '/assets/aistudio/1796687539081_b5fdf236.jpg',
-  certificate: '/assets/aistudio/1796687550591_465359ae.jpg',
-  'letter-fishing': '/assets/aistudio/1796687676309_68cfa439.jpg',
-  'word-train': '/assets/aistudio/1796687680531_bf44edce.jpg',
-  'abc-balloon-pop': '/assets/aistudio/1796687685828_62a32e4b.jpg',
-  'english-flight': '/assets/aistudio/1796687689299_2a34e6c1.jpg',
-  'number-factory': '/assets/aistudio/1796687857340_faa91d3b.jpg',
-  'mosque-garden': '/assets/aistudio/1796687866226_e0c4b560.jpg',
-  'volcano-lab': '/assets/aistudio/1796687870997_30c28b0a.jpg',
-  'ethics-village': '/assets/aistudio/1796687879148_7cad623b.jpg',
+  'qiraati-map': publicAsset('/assets/aistudio/1796874778922_c2deb42f.jpg',
+  'syllable-train': publicAsset('/assets/aistudio/1796939467067_ce513c09.jpg',
+  'taa-marbuta': publicAsset('/assets/aistudio/1796939476066_d4a94604.jpg',
+  'tanween-rockets': publicAsset('/assets/aistudio/1796939481922_92e35259.jpg',
+  'letter-baskets': publicAsset('/assets/aistudio/1796939487578_450aace8.jpg',
+  'shadda-hammer': publicAsset('/assets/aistudio/1796939495144_bfc9761d.jpg',
+  'sun-moon-gate': publicAsset('/assets/aistudio/1796939501953_0c1c7da7.jpg',
+  'unit1-balloons-colors': publicAsset('/assets/aistudio/1796940235046_bec2d079.jpg',
+  'level-path': publicAsset('/assets/aistudio/1796687529393_547abf3c.jpg',
+  'letter-balloons': publicAsset('/assets/aistudio/1796687534573_a1e310d7.jpg',
+  'annual-exam': publicAsset('/assets/aistudio/1796687539081_b5fdf236.jpg',
+  certificate: publicAsset('/assets/aistudio/1796687550591_465359ae.jpg',
+  'letter-fishing': publicAsset('/assets/aistudio/1796687676309_68cfa439.jpg',
+  'word-train': publicAsset('/assets/aistudio/1796687680531_bf44edce.jpg',
+  'abc-balloon-pop': publicAsset('/assets/aistudio/1796687685828_62a32e4b.jpg',
+  'english-flight': publicAsset('/assets/aistudio/1796687689299_2a34e6c1.jpg',
+  'number-factory': publicAsset('/assets/aistudio/1796687857340_faa91d3b.jpg',
+  'mosque-garden': publicAsset('/assets/aistudio/1796687866226_e0c4b560.jpg',
+  'volcano-lab': publicAsset('/assets/aistudio/1796687870997_30c28b0a.jpg',
+  'ethics-village': publicAsset('/assets/aistudio/1796687879148_7cad623b.jpg',
 };
 
 export const ALL_SCREENS_CATALOG: ScreenCatalogItem[] = [
