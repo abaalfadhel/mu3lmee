@@ -19,7 +19,7 @@ export const SCIENCE_WORLD: SubjectWorld = {
   },
   accentHex: '#10B981',
   secondaryHex: '#D1FAE5',
-  pdfPath: '/assets/aistudio/____-______-_____-_________-lruqhtn_4f8e74de.pdf',
+  pdfPath: `${import.meta.env.BASE_URL}assets/aistudio/____-______-_____-_________-lruqhtn_4f8e74de.pdf`,
   totalPdfPages: 200,
   bookPageOffset: 0,
   isPublished: true,
