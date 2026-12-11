@@ -19,7 +19,7 @@ export const ENGLISH_WORLD: SubjectWorld = {
   },
   accentHex: '#4F46E5',
   secondaryHex: '#E0E7FF',
-  pdfPath: '/assets/aistudio/_______-omtob3b_7f054d38.pdf',
+  pdfPath: `${import.meta.env.BASE_URL}assets/aistudio/_______-omtob3b_7f054d38.pdf`,
   totalPdfPages: 96,
   bookPageOffset: 0,
   isPublished: true,
