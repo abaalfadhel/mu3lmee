@@ -1,5 +1,5 @@
 const publicAsset = (path: string) =>
-  `${import.meta.env.BASE_URL}${path.replace(/^\\/+/, '')}`;
+  `${import.meta.env.BASE_URL}${path.startsWith('/') ? path.slice(1) : path}`;
 
 export type MuallimiScreenId =
   | 'welcome'
