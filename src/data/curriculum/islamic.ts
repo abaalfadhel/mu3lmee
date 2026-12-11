@@ -19,7 +19,7 @@ export const ISLAMIC_WORLD: SubjectWorld = {
   },
   accentHex: '#059669',
   secondaryHex: '#D1FAE5',
-  pdfPath: '/assets/aistudio/____-_________-_____-_________-sozacyh_7e3a8da2.pdf',
+  pdfPath: `${import.meta.env.BASE_URL}assets/aistudio/____-_________-_____-_________-sozacyh_7e3a8da2.pdf`,
   totalPdfPages: 56,
   bookPageOffset: 0,
   isPublished: true,
