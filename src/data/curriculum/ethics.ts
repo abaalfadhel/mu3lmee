@@ -19,7 +19,7 @@ export const ETHICS_WORLD: SubjectWorld = {
   },
   accentHex: '#8B5CF6',
   secondaryHex: '#EDE9FE',
-  pdfPath: '/assets/aistudio/____-_______-_________-_____-_________-otdrp6r_9892695d.pdf',
+  pdfPath: `${import.meta.env.BASE_URL}assets/aistudio/____-_______-_________-_____-_________-otdrp6r_9892695d.pdf`,
   totalPdfPages: 76,
   bookPageOffset: 0,
   isPublished: true,
