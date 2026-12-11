@@ -20,7 +20,7 @@ export const QIRAATI_WORLD: SubjectWorld = {
   accentHex: '#F97316',
   secondaryHex: '#FEF3C7',
   pdfPath:
-    '/assets/aistudio/____-______-_____-_______-______-______-______-______-phybymy_e7bdcb7b.pdf',
+    `${import.meta.env.BASE_URL}assets/aistudio/____-______-_____-_______-______-______-______-______-phybymy_e7bdcb7b.pdf`,
   totalPdfPages: 26,
   bookPageOffset: 4,
   coverageNote:
